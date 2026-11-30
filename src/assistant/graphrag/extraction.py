@@ -1,50 +1,28 @@
 """Извлечение сущностей и связей из чанка. Требование FR-1."""
 
-import re
 
-from pydantic import BaseModel, ValidationError
+from pydantic import ValidationError
 
-from assistant.graphrag.extra_functions.extraction_functions import check_entities, check_relations, \
-    _repair_truncated_json, _clean_json_text
+from assistant.graphrag.extra_functions.extraction_functions import (
+    MAX_TOKENS,
+    RawExtraction,
+    _clean_json_text,
+    _repair_truncated_json,
+    check_entities,
+    check_relations,
+)
 from assistant.graphrag.prompts.extraction_prompts import (
     EXAMPLE_CHUNK_EXTRACTION,
     EXAMPLE_TEXT,
     EXTRACTION_PROMPT,
 )
-from assistant.infra.config import vocabulary
-from assistant.infra.grounding import CODE_TYPES, canonical_name, find_codes
+from assistant.infra.grounding import find_codes
 from assistant.infra.llm import LLMClient
 from assistant.infra.schemas import (
-    ENTITY_TYPES,
     EXTRACTION_SCHEMA,
-    RELATION_SIGNATURES,
     Chunk,
-    Entity,
     ExtractionResult,
-    Relation,
 )
-
-
-MAX_TOKENS = 4096
-
-class RawEntity(BaseModel):
-    type: str
-    name: str
-
-
-class RawRelation(BaseModel):
-    subject_type: str
-    subject: str
-    type: str
-    object_type: str
-    object: str
-
-
-class RawExtraction(BaseModel):
-    entities: list[RawEntity] = []
-    relations: list[RawRelation] = []
-
-
 
 
 def extract_chunk(chunk: Chunk, llm: LLMClient) -> ExtractionResult:

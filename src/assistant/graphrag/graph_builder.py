@@ -4,7 +4,7 @@ from typing import Any
 import networkx as nx
 
 from assistant.graphrag.extra_functions.graph_builder_functions import _add_entity, _resolve_replacement_conflicts
-from assistant.infra.schemas import ExtractionResult, Entity
+from assistant.infra.schemas import ExtractionResult
 
 
 def build_graph(results: list[ExtractionResult]) -> nx.DiGraph:

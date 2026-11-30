@@ -5,7 +5,7 @@ from typing import Any
 import networkx as nx
 from networkx.algorithms.community import louvain_communities
 
-from assistant.graphrag.prompts.community_prompts import COMMUNITY_SUMMARY_PROMPT, COMMUNITY_SUMMARY_EXAMPLES
+from assistant.graphrag.prompts.community_prompts import COMMUNITY_SUMMARY_EXAMPLES, COMMUNITY_SUMMARY_PROMPT
 from assistant.infra.llm import SEED, LLMClient
 from assistant.infra.schemas import Community
 

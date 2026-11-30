@@ -1,9 +1,29 @@
 import re
 
-from assistant.graphrag.extraction import RawRelation, RawEntity
+from pydantic import BaseModel
+
 from assistant.infra.config import vocabulary
 from assistant.infra.grounding import CODE_TYPES, canonical_name
-from assistant.infra.schemas import Entity, Relation, RELATION_SIGNATURES, ENTITY_TYPES
+from assistant.infra.schemas import ENTITY_TYPES, RELATION_SIGNATURES, Entity, Relation
+
+MAX_TOKENS = 4096
+
+class RawEntity(BaseModel):
+    type: str
+    name: str
+
+
+class RawRelation(BaseModel):
+    subject_type: str
+    subject: str
+    type: str
+    object_type: str
+    object: str
+
+
+class RawExtraction(BaseModel):
+    entities: list[RawEntity] = []
+    relations: list[RawRelation] = []
 
 
 def _repair_truncated_json(text: str) -> str:
