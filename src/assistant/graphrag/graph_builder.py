@@ -71,9 +71,19 @@ def build_graph(results: list[ExtractionResult]) -> nx.DiGraph:
             if rel_type == "REPLACED_BY":
                 nodes_in_replaced_by.add((object_id, subject_id) if object_id < subject_id else (subject_id, object_id))
                 if subject_id not in replaced_by_edges.keys():
-                    replaced_by_edges[subject_id] = {object_id: {"type": "REPLACED_BY", "weight": 1, "sources": [chunk_id]}}
+                    replaced_by_edges[subject_id] = {
+                        object_id: {
+                            "type": "REPLACED_BY",
+                            "weight": 1,
+                            "sources": [chunk_id]
+                        }
+                    }
                 elif object_id not in replaced_by_edges[subject_id].keys():
-                    replaced_by_edges[subject_id][object_id] = {"type": "REPLACED_BY", "weight": 1, "sources": [chunk_id]}
+                    replaced_by_edges[subject_id][object_id] = {
+                        "type": "REPLACED_BY",
+                        "weight": 1,
+                        "sources": [chunk_id]
+                    }
                 elif chunk_id not in replaced_by_edges[subject_id][object_id]["sources"]:
                     replaced_by_edges[subject_id][object_id]["weight"] += 1
                     replaced_by_edges[subject_id][object_id]["sources"] += [chunk_id]
