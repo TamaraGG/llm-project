@@ -140,11 +140,17 @@ def check_relations(raw_relations: list[RawRelation], chunk_codes: set[str]) -> 
             continue
 
         relation = Relation(subject=subject_entity, type=canon_rel_type, object=object_entity)
+        if canon_rel_type == "FIXED_BY" and not relation.matches_schema():
+            # модель по фразе «регламент применяется при ошибке» ставит регламент подлежащим
+            flipped = Relation(subject=object_entity, type=canon_rel_type, object=subject_entity)
+            if flipped.matches_schema():
+                relation = flipped
         if not relation.matches_schema():
             dropped += 1
             continue
 
-        rel_key = (subject_entity.node_id, canon_rel_type, object_entity.node_id)
+        rel_key = (relation.subject.node_id, canon_rel_type, relation.object.node_id)
+
         if rel_key not in seen_rel_keys:
             seen_rel_keys.add(rel_key)
             valid_relations.append(relation)
